@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- `zod` is no longer a runtime dependency. It was declared (`^3.24.1`) but never imported, so every consumer installed a zod 3.x affected by GHSA-mrhx-c7xc-m3w5 (no patched 3.x release) for nothing. Consumers that import `zod` themselves keep their own declaration; nothing in this package's API used it.
+- The lockfile resolves follow-redirects 1.16.3 (credential headers leaked across cross-origin redirects below 1.16.2), plus in-range development updates that clear a critical `cross-spawn` advisory.
+
 ### Fixed
 - The package root loads without `socket.io-client` installed: `WebSocketClient` now loads the optional peer on its first `connect()` and, when it is missing, throws an error saying to install it. Before, `require('@alteriom/webhook-client')` failed with `MODULE_NOT_FOUND` for REST-only consumers.
 
