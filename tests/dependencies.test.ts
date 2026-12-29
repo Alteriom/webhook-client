@@ -41,7 +41,12 @@ function below(version: string, floor: string): boolean {
 }
 
 // follow-redirects (via axios): GHSA credential-header leaks across redirects, fixed in 1.16.2.
-const FLOORS = [{ name: 'follow-redirects', floor: '1.16.2' }];
+// axios: GHSA-6746-99mh-37fc (high, prototype-polluted unsubscribe crashes the
+// process, fixed in 1.21.0) and a medium fixed in 1.22.0; the newer floor covers both.
+const FLOORS = [
+  { name: 'follow-redirects', floor: '1.16.2' },
+  { name: 'axios', floor: '1.22.0' },
+];
 
 describe('runtime dependencies', () => {
   it.each(Object.keys(pkg.dependencies ?? {}))('%s is imported by src/', (name) => {
